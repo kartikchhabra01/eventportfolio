@@ -1,0 +1,28 @@
+{
+  "name": "visual-flair",
+  "private": true,
+  "version": "0.1.0",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "start": "vite",
+    "build": "tsc --noEmit && vite build --base=./",
+    "draft": "npm run build && node scripts/draft.mjs",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@fontsource-variable/dm-sans": "^5.2.0",
+    "@fontsource/anton": "^5.2.0",
+    "@fontsource/ibm-plex-mono": "^5.2.0",
+    "lenis": "1.3.32",
+    "lucide-react": "^0.562.0",
+    "react": "^19.1.1",
+    "react-dom": "^19.1.1"
+  },
+  "devDependencies": {
+    "@types/react": "^19.1.11",
+    "@types/react-dom": "^19.1.7",
+    "typescript": "^5.9.2",
+    "vite": "^8.0.0"
+  }
+}

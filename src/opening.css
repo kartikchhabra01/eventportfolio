@@ -1,0 +1,149 @@
+/* Masthead */
+.header {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 20;
+  transition: background .4s, backdrop-filter .4s;
+}
+.header-inner {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr auto 1fr;
+  height: clamp(82px, 11.5svh, 118px);
+  transition: height .5s var(--ease);
+}
+.header.solid, .header.expanded { background: var(--black); }
+.solid .header-inner { height: 68px; }
+.brand { justify-self: start; }
+.brand img { width: clamp(60px, 4.8vw, 95px); height: auto; }
+.header nav { display: flex; gap: clamp(24px, 3.05vw, 62px); align-items: center; }
+.header nav a, .talk { font-size: clamp(14px, 1.08vw, 20px); font-weight: 550; letter-spacing: -.02em; }
+.header nav a { position: relative; padding-block: 12px; color: #eeedeb; }
+.header nav a::before {
+  content: ""; position: absolute; inset: calc(50% - 3px) auto auto -13px;
+  width: 6px; height: 6px; border-radius: 50%; background: var(--hot);
+  transform: scale(0); transition: transform .38s var(--ease);
+}
+.header nav a[aria-current]::before, .header nav a:hover::before { transform: scale(1); }
+.talk {
+  display: flex; align-items: center; justify-self: end; gap: 14px;
+  padding: 12px 20px 12px 23px; background: var(--hot); color: var(--black); font-weight: 700;
+  border-radius: 30px; transition: background .28s, color .28s;
+}
+.talk svg, .contact-row svg { transition: transform .4s var(--ease); }
+.talk:hover { background: var(--white); }
+.talk:hover svg, .contact-row a:hover svg { transform: translate(2px,-2px); }
+.mobile-menu { display: none; }
+
+/* Let pointer input reach the original full-viewport scene between links. */
+.opening {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 570px;
+  isolation: isolate;
+  overflow: hidden;
+  background: #060606;
+}
+.portrait, .portrait img, .shade {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+}
+.portrait { opacity: .95; max-width: 191svh; margin: auto; }
+.portrait img { object-fit: cover; object-position: 51% 7%; }
+.stage-light {
+  mask-image: radial-gradient(ellipse 20% 23% at var(--light-x, 50%) var(--light-y, 42%), black 10%, transparent 100%);
+  animation: glow 5s ease-in-out infinite alternate;
+}
+@keyframes glow { from { opacity: .7; } to { opacity: 1; } }
+@media (max-aspect-ratio: 1/1) {
+  .stage-light { mask-image: radial-gradient(ellipse 42% 21% at var(--light-x, 50%) var(--light-y, 41%), black, transparent); }
+}
+.shade::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(to bottom, #09090977, transparent 18%),
+    linear-gradient(to right, #060606 calc(50% - 89svh), transparent calc(50% - 51svh),
+      transparent calc(50% + 51svh), #060606 calc(50% + 89svh));
+}
+.shade {
+  pointer-events: none;
+  background: radial-gradient(ellipse 28% 14% at 50% 66%, #000b, transparent),
+    linear-gradient(to bottom, #0006, transparent 24%, transparent 39%, #0007 65%, #0005);
+  z-index: 1;
+}
+.intro { position: relative; height: 100%; z-index: 2; pointer-events: none; }
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .opening { view-timeline-name: --hero; }
+    .identity {
+      animation: leave-hero linear both;
+      animation-timeline: --hero;
+      animation-range: exit 0% exit 65%;
+    }
+    @keyframes leave-hero { to { translate: 0 9svh; opacity: 0; } }
+  }
+}
+.identity {
+  position: absolute; inset-inline: 0; top: 59%; transform: translateY(-50%);
+  text-align: center; text-shadow: 0 2px 28px #0006;
+}
+.identity h1 {
+  font-size: min(8.1vw, 14.5svh, 158px); line-height: 1.02; font-weight: 780;
+  letter-spacing: -.058em; word-spacing: .025em; animation: rise .95s var(--ease) both;
+}
+.identity h1 span { color: var(--hot); white-space: nowrap; }
+.identity p {
+  display: flex; justify-content: center; align-items: center; gap: 13px;
+  margin-top: clamp(16px, 2.65svh, 34px); animation: rise .9s var(--ease) .12s both;
+}
+.identity .mono { font-size: clamp(11px, .94vw, 18px); letter-spacing: .1em; }
+.meter { display: inline-flex; align-items: center; gap: 3px; height: 26px; color: var(--hot); }
+.meter i { width: 3px; background: currentColor; animation: level .74s ease-in-out infinite alternate; }
+@keyframes level { to { transform: scaleY(.34); } }
+
+.explore {
+  pointer-events: auto; position: absolute; bottom: max(36px, 5.3%); left: 0;
+  display: inline-flex; align-items: center; gap: 14px; animation: rise .9s var(--ease) .3s both;
+}
+.explore span {
+  border: 1px solid #ffffff65;
+  display: grid; place-items: center;
+  width: 42px; height: 42px; border-radius: 50%; overflow: hidden;
+  transition: background-color .3s, border .3s;
+}
+.explore:hover span { border-color: var(--hot); background: var(--hot); }
+.explore:hover svg { animation: drop-arrow .55s var(--ease); }
+@keyframes drop-arrow { 47% { transform: translateY(160%); } 48% { transform: translateY(-160%); } }
+
+@media (max-width: 720px) {
+  .header-inner { height: 76px; grid-template-columns: 1fr auto auto; }
+  .header .brand img { width: 56px; }
+  .header nav { display: none; }
+  .expanded nav {
+    display: flex; align-items: stretch; flex-direction: column; position: absolute;
+    top: 100%; inset-inline: 0; padding: 8px var(--pad) 24px; background: var(--black);
+    gap: 0; box-shadow: 0 50vh 0 50vh #0005;
+  }
+  .expanded nav a { padding: 15px 0 15px 19px; border-top: 1px solid var(--line); font-size: 21px; }
+  .expanded nav a::before { left: 0; }
+  .header .talk { font-size: 13px; padding: 10px 14px 10px 16px; gap: 9px; }
+  .mobile-menu { display: grid; place-items: center; width: 44px; height: 44px; margin: 0 -9px 0 13px; }
+
+  .explore { gap: 9px; bottom: max(72px,10%); }
+  .explore span { width: 34px; height: 34px; }
+  .identity .mono { font-size: clamp(9px,2.5vw,12px); letter-spacing: .07em; gap: 10px; }
+  .meter { gap: 2px; }
+  .meter i { width: 2.5px; }
+}
+@media (max-aspect-ratio: 4/5) {
+  .shade { background: linear-gradient(transparent 36%, #000b 58%, #0006 80%); }
+  .identity { top: 60%; }
+  .identity h1 { font-size: 11.85vw; }
+  .identity h1 span { display: block; }
+}
+@media (max-height: 610px) and (orientation: landscape) {
+  .opening { min-height: 340px; }
+  .header-inner { height: 62px; }
+  .identity { top: 61%; }
+  .identity .mono { margin-top: 10px; font-size: 10px; }
+  .explore { bottom: 6%; }
+}

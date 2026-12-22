@@ -1,0 +1,9 @@
+node_modules/
+dist/
+originals/
+previews/
+.qa/
+Visual-Flair.html
+Visual-Flair-source.zip
+*.log
+.env*
