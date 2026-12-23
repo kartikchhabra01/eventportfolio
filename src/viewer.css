@@ -35,8 +35,11 @@ dialog::backdrop { background: #090909f7; }
 .collection-head p { line-height: 1.5; font-size: clamp(15px,1.38vw,24px); }
 .editions { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 2vw; }
 .edition .cover { aspect-ratio: 4/5; max-height: max(250px, 39svh); width: 100%; }
-.edition:first-child .frame { object-fit: contain; background: #140607; }
-.edition:nth-child(2) .frame { object-position: center 63% !important; scale: 1.075; }
+.artist-pair .cover-panel { position: absolute; inset: 0 43% 0 0; }
+.artist-pair .cover-panel:last-child {
+  inset: 0 0 0 43%;
+  clip-path: polygon(24% 0, 100% 0, 100% 100%, 0 100%);
+}
 @media (min-width: 761px) {
   .collection-head h2 { width: min(32vw,49svh,465px); }
   .edition h3 { font-size: min(2.75vw,50px); }
@@ -55,7 +58,6 @@ dialog::backdrop { background: #090909f7; }
   .case-layout:has(.with-poster) + .case-media:has(.landscape) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 3vw; }
   .case-layout:has(.with-poster) + .case-media .still { aspect-ratio: 1.25; }
 }
-.case-layout:has(.with-poster) + .case-media button:last-child .frame { object-fit: contain; background: #180305; }
 .case-text h2 { margin: 18px 0 25px; font-size: clamp(56px,6.4vw,108px); text-wrap: balance; }
 .case-text h3 { font-size: clamp(20px,1.96vw,32px); letter-spacing: -.035em; font-weight: 550; }
 .more { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; background: var(--hot); border-radius: 30px; padding: 14px 22px; }

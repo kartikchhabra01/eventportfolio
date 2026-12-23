@@ -16,13 +16,15 @@ function movePhoto(e: PointerEvent<HTMLAnchorElement>) {
 }
 
 function Poster({ event, edition = false }: { event: Production; edition?: boolean }) {
-  const cover = event.cover
-    ? { ...event.cover, event, file: event.slug + '/' + event.cover.file }
-    : frames(event)[0];
+  const cover = event.cover ?? [event.media[0]];
   return <a href={'#/' + event.slug} className={edition ? 'poster edition' : 'poster reveal'}
     onPointerMove={movePhoto}>
-    <div className="cover">
-      <FrameImage item={{ ...cover, focus: event.coverFocus ?? cover.focus }} small />
+    <div className={event.cover ? "cover artist-pair" : "cover"}>
+      {cover.map(frame => (
+        <div className="cover-panel" key={frame.file}>
+          <FrameImage item={{ ...frame, event, file: event.slug + '/' + frame.file, focus: event.coverFocus ?? frame.focus }} small />
+        </div>
+      ))}
     </div>
     <div className="poster-label">
       <div>
@@ -49,6 +51,7 @@ export function Events() {
           <p className="mono">Graphic Era University <span>/</span> Annual fest</p>
           <GrafestLogo />
           <span className="folder-link"><FolderOpen /> Explore 3 editions <ArrowUpRight /></span>
+          <span className="festival-role"><strong>Role:</strong> Production &amp; Stage Tech Team</span>
         </div>
         <div className="strips" aria-hidden="true">
           {["2026-dehradun/talwiinder", "2026-dehradun/nucleya-live", "2026-bhimtal/jasmine-live"].map(file =>
@@ -60,6 +63,7 @@ export function Events() {
       <div className="wrap posters">
         {projects.map(event => <Poster key={event.slug} event={event} />)}
       </div>
+      <p className="events-outro wrap">And many more<span>…</span></p>
     </div>
   </section>;
 }
@@ -81,7 +85,7 @@ function Collection() {
 
 function ProductionPage({ event, view }: { event: Production; view: View }) {
   const items = frames(event);
-  const feature = items.findIndex(item => item.file.endsWith('/nucleya'));
+  const feature = items.findIndex(item => item.file.endsWith('/nucleya-live'));
   const oc = event.slug === 'organising-committee';
   const open = (start: number) => view({ items, start });
   return <>
@@ -91,7 +95,7 @@ function ProductionPage({ event, view }: { event: Production; view: View }) {
           <FrameImage item={items[0]} />
           <span className="zoom"><Expand size={18} /></span>
         </button>
-        {feature >= 0 && <button className="tour-poster" onClick={() => open(feature)} aria-label="Open Nucleya poster">
+        {feature >= 0 && <button className="tour-poster" onClick={() => open(feature)} aria-label="Open Nucleya live photo">
           <FrameImage item={items[feature]} />
         </button>}
       </div>

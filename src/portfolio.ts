@@ -19,7 +19,7 @@ export type Production = {
   when: string;
   subtitle: string;
   story: string;
-  cover?: Frame;
+  cover?: [Frame, Frame];
   coverFocus?: string;
   media: Frame[];
 };
@@ -28,13 +28,18 @@ function photo(file: string, caption: string, alt: string, y = 50, landscape = f
   return { file, caption, alt, focus: '50% ' + y + '%', landscape };
 }
 
+const nucleyaLive = photo("nucleya-live", "Nucleya · 18 April", "Nucleya raising his microphone above the DJ decks at Grafest Dehradun", 46);
+
 export const editions: Production[] = [
   {
     slug: "grafest/2026-dehradun",
     title: "GRAFEST 2026",
     context: "Dehradun",
     when: "April 2026",
-    cover: photo("talwiinder", "Talwiinder", "Talwiinder performing in blue stage smoke at Grafest Dehradun"),
+    cover: [
+      { ...photo("talwiinder", "Talwiinder", "Talwiinder performing in blue stage smoke at Grafest Dehradun"), focus: "54% 42%" },
+      nucleyaLive,
+    ],
     subtitle: "Nucleya · Talwiinder · Pandavas",
     story: "In Dehradun I worked between the technical desk and backstage. I welcomed Nucleya with the team and helped coordinate the artists’ moves to the stage.",
     media: [
@@ -43,7 +48,7 @@ export const editions: Production[] = [
       photo("pandavas-crew", "Backstage with Pandavas", "Kartik and the crew with Pandavas backstage in Dehradun", 42, true),
       photo("pandavas-stage", "Pandavas live", "Pandavas performing under blue stage lights", 50, true),
       photo("production-team", "Production team with Nucleya", "Nucleya in the middle of the Dehradun production team backstage", 45, true),
-      photo("nucleya", "Nucleya · 18 April", "Red GRAFEST poster for Nucleya’s show on 18 April 2026"),
+      nucleyaLive,
     ],
   },
   {
@@ -54,7 +59,7 @@ export const editions: Production[] = [
     subtitle: "Jasmine Sandlas · Ravetek",
     story: "Jasmine Sandlas opened the first night at Bhimtal Campus. Ravetek took the stage the next day. I supported the production crew at the technical desk and in the wings for both shows.",
     media: [
-      photo("bhimtal-jasmine", "Jasmine Sandlas · Day 01", "Jasmine Sandlas in red under blue and white stage lights", 69),
+      photo("bhimtal-jasmine", "Jasmine Sandlas · Day 01", "Jasmine Sandlas in pink above a view of her facing the Bhimtal crowd", 36),
       photo("bhimtal-ravetek", "Ravetek · Day 02", "White beams of light above Ravetek at the DJ console", 66),
       { ...photo("bhimtal-setup", "Before doors open", "A daytime view of the DJ decks and the arena before the show", 52), video: "bhimtal.mp4" },
     ],
@@ -76,20 +81,6 @@ export const editions: Production[] = [
 ];
 
 export const projects: Production[] = [
-  {
-    slug: "supercharge",
-    coverFocus: "50% 48%",
-    title: "Supercharge by Apple",
-    context: "Event management",
-    when: "January 2026",
-    subtitle: "Team lead · 15 members",
-    story: "I led a team of 15 at Supercharge by Apple. I kept everyone in sync throughout the event, and the day ran smoothly.",
-    media: [
-      photo("kartik", "Team lead at Supercharge", "Kartik in front of the Apple logo", 45),
-      photo("team", "The Supercharge team", "The team in blue shirts seated together in the auditorium", 65, true),
-      photo("selfie", "One last team selfie", "A wide selfie with the Supercharge team in blue", 50, true),
-    ],
-  },
   {
     slug: "organising-committee",
     coverFocus: "50% 72%",
@@ -126,6 +117,20 @@ export const projects: Production[] = [
     story: "I worked with the organising team to plan and run Dandiya Night 2026 on the grounds of Graphic Era Deemed to be University. In October, we brought students together for an evening of dancing under strings of lights and colourful drapes.",
     media: [
       photo("dandiya", "Dandiya Night 2026", "Kartik and the Dandiya Night team in traditional outfits holding dandiya sticks under a canopy of lights on the university grounds", 56),
+    ],
+  },
+  {
+    slug: "supercharge",
+    coverFocus: "50% 48%",
+    title: "Supercharge by Apple",
+    context: "Event management",
+    when: "January 2026",
+    subtitle: "Team lead",
+    story: "As team lead at Supercharge by Apple, I coordinated the crew throughout the day.",
+    media: [
+      photo("kartik", "Team lead at Supercharge", "Kartik in front of the Apple logo", 45),
+      photo("team", "The Supercharge team", "The team in blue shirts seated together in the auditorium", 65, true),
+      photo("selfie", "One last team selfie", "A wide selfie with the Supercharge team in blue", 50, true),
     ],
   },
   {
@@ -184,7 +189,7 @@ export const imageUrl = (name: string, small = false) => mediaUrl('events/' + na
 export const number = (n: number) => String(n).padStart(2, "0");
 
 export const roles = [
-  ["Event leadership", "I’m one of the four heads of the Organising Committee at Graphic Era. At Supercharge by Apple, I led a team of 15."],
+  ["Event leadership", "I’m one of the four heads of the Organising Committee at Graphic Era. I also led the team at Supercharge by Apple."],
   ["Stage & production", "I work with the crew at the console and stage-side desk, following the cues and timing of each set."],
   ["Artist support", "I help welcome visiting artists and coordinate with the production crew as they make their way to the stage."],
   ["DJ sets", "I play music at freshers’ nights, farewells and smaller campus events."],

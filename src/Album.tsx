@@ -1,6 +1,6 @@
 import { useLayoutEffect, useRef, useState } from "react";
 import { ArrowDown, ArrowLeft, ArrowRight, Expand, Layers, LayoutGrid, Play } from "lucide-react";
-import { gallery, number } from "./portfolio";
+import { gallery, imageUrl, number } from "./portfolio";
 import { FrameImage, type Selection } from "./Viewer";
 
 const last = gallery.length - 1;
@@ -162,6 +162,9 @@ export default function Album({view}: {view: View}) {
   return <section id="album" ref={section} className={grid ? 'block' : 'track'}
     style={grid ? undefined : {height: 'calc(100svh - 68px + ' + last + ' * clamp(150px, 24svh, 270px))'}}>
     <span id="gallery" />
+    <div className="album-backdrop" aria-hidden="true">
+      <img src={imageUrl("grafest/deck")} alt="" loading="lazy" />
+    </div>
     {grid ? <div className="wrap">
       <div className="section-head">
         <div><p className="section-id mono"><span>02</span> Photo &amp; video</p><h2>Album<i /></h2></div>
