@@ -147,3 +147,23 @@
   .identity .mono { margin-top: 10px; font-size: 10px; }
   .explore { bottom: 6%; }
 }
+
+.opening.mobile-hero { background: var(--hot); color: var(--black); min-height: 100svh; }
+.mobile-hero .identity { top: 50%; text-shadow: none; }
+.mobile-hero .identity h1 span, .mobile-hero .meter { color: inherit; }
+.mobile-hero .explore span { border-color: #0008; }
+.mobile-hero .explore { bottom: max(6%, env(safe-area-inset-bottom)); }
+#root:has(.mobile-hero) .header:not(.solid, .expanded) {
+  color: var(--black);
+  & .brand img { filter: brightness(0); }
+  & .talk, & nav a::before { background: var(--black); color: var(--white); }
+  & nav a { color: inherit; }
+}
+@media (orientation: portrait) {
+  .mobile-hero .identity h1 { font-size: clamp(26px, 8vw, 46px); letter-spacing: -.045em; }
+  .mobile-hero .identity h1 span {
+    display: block; margin: .15em auto 0; white-space: normal;
+    font: 400 min(24vw, 17svh)/1.04 var(--display);
+    text-transform: uppercase; letter-spacing: -.015em; max-width: 4em;
+  }
+}

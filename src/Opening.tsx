@@ -100,9 +100,16 @@ export function Meter() {
 }
 
 export function Opening() {
-  return <section id="home" className="opening" aria-label="Introduction">
-    <StagePortrait />
-    <div className="shade" />
+  const [phone] = useState(() => matchMedia('(max-width: 720px), (pointer: coarse) and (max-height: 500px) and (max-width: 960px)'));
+  const [mobile, setMobile] = useState(phone.matches);
+  useEffect(() => {
+    const update = () => setMobile(phone.matches);
+    phone.addEventListener('change', update);
+    return () => phone.removeEventListener('change', update);
+  }, [phone]);
+
+  return <section id="home" className={mobile ? 'opening mobile-hero' : 'opening'} aria-label="Introduction">
+    {!mobile && <><StagePortrait /><div className="shade" /></>}
     <div className="wrap intro">
       <div className="identity">
         <h1>Hi, I’m <span>Kartik Chhabra</span></h1>
