@@ -19,6 +19,7 @@ export type Production = {
   when: string;
   subtitle: string;
   story: string;
+  cover?: Frame;
   coverFocus?: string;
   media: Frame[];
 };
@@ -33,11 +34,14 @@ export const editions: Production[] = [
     title: "GRAFEST 2026",
     context: "Dehradun",
     when: "April 2026",
+    cover: photo("talwiinder", "Talwiinder", "Talwiinder performing in blue stage smoke at Grafest Dehradun"),
     subtitle: "Nucleya · Talwiinder · Pandavas",
     story: "In Dehradun I worked between the technical desk and backstage. I welcomed Nucleya with the team and helped coordinate the artists’ moves to the stage.",
     media: [
       photo("stage-console", "At the live console", "A mixing console facing the red GRAFEST stage in Dehradun", 55),
       photo("artist-moment", "Welcoming Nucleya", "Kartik and the team welcoming Nucleya with a bouquet", 39),
+      photo("pandavas-crew", "Backstage with Pandavas", "Kartik and the crew with Pandavas backstage in Dehradun", 42, true),
+      photo("pandavas-stage", "Pandavas live", "Pandavas performing under blue stage lights", 50, true),
       photo("production-team", "Production team with Nucleya", "Nucleya in the middle of the Dehradun production team backstage", 45, true),
       photo("nucleya", "Nucleya · 18 April", "Red GRAFEST poster for Nucleya’s show on 18 April 2026"),
     ],

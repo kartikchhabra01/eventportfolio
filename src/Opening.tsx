@@ -2,35 +2,6 @@ import { useEffect, useRef, useState } from 'react';
 import { ArrowDown, ArrowUpRight, Menu, X } from 'lucide-react';
 import { mediaUrl } from './portfolio';
 
-function StagePortrait() {
-  const portrait = useRef<HTMLDivElement>(null);
-  useEffect(() => {
-    const el = portrait.current!;
-    const section = el.parentElement!;
-    const follow = (event: PointerEvent) => {
-      if (event.pointerType !== 'mouse') return;
-      const box = el.getBoundingClientRect();
-      el.style.setProperty('--light-x', event.clientX - box.left + 'px');
-      el.style.setProperty('--light-y', event.clientY - box.top + 'px');
-    };
-    const reset = () => {
-      el.style.removeProperty('--light-x');
-      el.style.removeProperty('--light-y');
-    };
-    section.addEventListener('pointermove', follow);
-    section.addEventListener('pointerleave', reset);
-    return () => {
-      section.removeEventListener('pointermove', follow);
-      section.removeEventListener('pointerleave', reset);
-    };
-  }, []);
-
-  return <div ref={portrait} className="portrait">
-    <img src={mediaUrl('portrait.jpg')} alt="Kartik Chhabra in profile" fetchPriority="high" />
-    <img className="stage-light" src={mediaUrl('portrait-red.jpg')} alt="" />
-  </div>;
-}
-
 const sections = ['Home', 'Events', 'Album', 'About', 'Contact'];
 
 export function Navigation() {
@@ -109,7 +80,7 @@ export function Opening() {
   }, [phone]);
 
   return <section id="home" className={mobile ? 'opening mobile-hero' : 'opening'} aria-label="Introduction">
-    {!mobile && <><StagePortrait /><div className="shade" /></>}
+    {!mobile && <><img className="portrait" src={mediaUrl("kartik-headset.jpg")} alt="Kartik Chhabra wearing a headset under stage lights" fetchPriority="high" /><div className="shade" /></>}
     <div className="wrap intro">
       <div className="identity">
         <h1>Hi, I’m <span>Kartik Chhabra</span></h1>

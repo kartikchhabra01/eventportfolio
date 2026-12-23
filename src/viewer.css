@@ -51,6 +51,11 @@ dialog::backdrop { background: #090909f7; }
 }
 .tour-poster .frame { object-fit: contain; }
 .tour-poster:hover { transform: rotate(0deg) scale(1.04); }
+@media (min-width: 761px) {
+  .case-layout:has(.with-poster) + .case-media:has(.landscape) { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); margin-top: 3vw; }
+  .case-layout:has(.with-poster) + .case-media .still { aspect-ratio: 1.25; }
+}
+.case-layout:has(.with-poster) + .case-media button:last-child .frame { object-fit: contain; background: #180305; }
 .case-text h2 { margin: 18px 0 25px; font-size: clamp(56px,6.4vw,108px); text-wrap: balance; }
 .case-text h3 { font-size: clamp(20px,1.96vw,32px); letter-spacing: -.035em; font-weight: 550; }
 .more { display: inline-flex; align-items: center; gap: 12px; margin-top: 30px; background: var(--hot); border-radius: 30px; padding: 14px 22px; }

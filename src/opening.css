@@ -35,7 +35,7 @@
 .talk:hover svg, .contact-row a:hover svg { transform: translate(2px,-2px); }
 .mobile-menu { display: none; }
 
-/* Let pointer input reach the original full-viewport scene between links. */
+/* Homepage */
 .opening {
   position: relative;
   height: 100vh;
@@ -45,29 +45,15 @@
   overflow: hidden;
   background: #060606;
 }
-.portrait, .portrait img, .shade {
+.portrait, .shade {
   position: absolute; inset: 0; width: 100%; height: 100%;
 }
-.portrait { opacity: .95; max-width: 191svh; margin: auto; }
-.portrait img { object-fit: cover; object-position: 51% 7%; }
-.stage-light {
-  mask-image: radial-gradient(ellipse 20% 23% at var(--light-x, 50%) var(--light-y, 42%), black 10%, transparent 100%);
-  animation: glow 5s ease-in-out infinite alternate;
-}
-@keyframes glow { from { opacity: .7; } to { opacity: 1; } }
-@media (max-aspect-ratio: 1/1) {
-  .stage-light { mask-image: radial-gradient(ellipse 42% 21% at var(--light-x, 50%) var(--light-y, 41%), black, transparent); }
-}
-.shade::before {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to bottom, #09090977, transparent 18%),
-    linear-gradient(to right, #060606 calc(50% - 89svh), transparent calc(50% - 51svh),
-      transparent calc(50% + 51svh), #060606 calc(50% + 89svh));
-}
+.portrait { object-fit: cover; object-position: 40% 12%; max-width: 203svh; margin: auto; }
 .shade {
   pointer-events: none;
-  background: radial-gradient(ellipse 28% 14% at 50% 66%, #000b, transparent),
-    linear-gradient(to bottom, #0006, transparent 24%, transparent 39%, #0007 65%, #0005);
+  background: linear-gradient(to bottom, #0009, transparent 21%, transparent 38%, #000a 66%, #0007),
+    linear-gradient(to right, #060606 calc(50% - 101svh), transparent calc(50% - 64svh),
+      transparent calc(50% + 64svh), #060606 calc(50% + 101svh));
   z-index: 1;
 }
 .intro { position: relative; height: 100%; z-index: 2; pointer-events: none; }
@@ -83,7 +69,7 @@
   }
 }
 .identity {
-  position: absolute; inset-inline: 0; top: 59%; transform: translateY(-50%);
+  position: absolute; inset-inline: 0; top: 66%; transform: translateY(-50%);
   text-align: center; text-shadow: 0 2px 28px #0006;
 }
 .identity h1 {
@@ -135,7 +121,7 @@
   .meter i { width: 2.5px; }
 }
 @media (max-aspect-ratio: 4/5) {
-  .shade { background: linear-gradient(transparent 36%, #000b 58%, #0006 80%); }
+
   .identity { top: 60%; }
   .identity h1 { font-size: 11.85vw; }
   .identity h1 span { display: block; }

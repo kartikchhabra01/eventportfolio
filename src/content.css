@@ -56,9 +56,9 @@
 .strips { position: absolute; display: flex; gap: .4vw; inset: 0 -4% 0 48%; transform: skew(-9deg); z-index: -1; }
 .strips div { flex: 1; overflow: hidden; transition: flex .65s var(--ease); }
 .strips img { width: 142%; max-width: none; margin-left: -21%; height: 100%; object-fit: cover; transform: skew(9deg); transition: scale .8s var(--ease); }
-.strips div:first-child img { object-position: 19% 76%; scale: 1.35; transform-origin: 32% 74%; }
-.strips div:nth-child(2) img { object-position: 50% 30%; scale: 1.68; transform-origin: 50% 34%; }
-.strips div:last-child img { object-position: 55% 65%; scale: 1.32; transform-origin: 67% 67%; }
+.strips div:first-child img { object-position: 32% 45%; }
+.strips div:nth-child(2) img { object-position: 54% 50%; }
+.strips div:last-child img { object-position: 64% 40%; }
 @media (prefers-reduced-motion: no-preference) {
   .poster .cover {
     transition: transform .55s var(--ease), box-shadow .55s var(--ease);
@@ -97,12 +97,10 @@
   .festival { aspect-ratio: 1.8; }
   .festival-copy p { font-size: clamp(8px,1.1vw,10px); }
   .strips { right: -6%; }
-  .strips div:first-child img { scale: 1.18; transform-origin: 50% 74%; }
 }
 @media (max-width: 720px) {
   .festival { aspect-ratio: .7; align-items: end; background: linear-gradient(0deg, #340918, #160d13 55%); }
   .strips { inset: 0 -6% 43% -4%; gap: 3px; }
-  .strips div:first-child img { object-position: 0% 76%; transform-origin: 0% 74%; }
   .strips::after { content: ''; position: absolute; inset: 55% 0 0; background: linear-gradient(transparent,#160d13); }
   .festival-copy { width: 100%; padding: 0 6% 7%; }
   .festival-copy p { font-size: clamp(8px,2.4vw,13px); }

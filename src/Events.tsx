@@ -16,8 +16,9 @@ function movePhoto(e: PointerEvent<HTMLAnchorElement>) {
 }
 
 function Poster({ event, edition = false }: { event: Production; edition?: boolean }) {
-  const images = frames(event);
-  const cover = images.find(item => item.file.endsWith('/nucleya')) ?? images[0];
+  const cover = event.cover
+    ? { ...event.cover, event, file: event.slug + '/' + event.cover.file }
+    : frames(event)[0];
   return <a href={'#/' + event.slug} className={edition ? 'poster edition' : 'poster reveal'}
     onPointerMove={movePhoto}>
     <div className="cover">
@@ -50,7 +51,7 @@ export function Events() {
           <span className="folder-link"><FolderOpen /> Explore 3 editions <ArrowUpRight /></span>
         </div>
         <div className="strips" aria-hidden="true">
-          {["2025/amit-trivedi","2026-dehradun/nucleya","2026-bhimtal/bhimtal-jasmine"].map(file =>
+          {["2026-dehradun/talwiinder", "2026-dehradun/nucleya-live", "2026-bhimtal/jasmine-live"].map(file =>
             <div key={file}><img src={imageUrl('grafest/' + file)} loading="lazy" alt="" /></div>)}
         </div>
       </a>
